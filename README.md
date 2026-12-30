@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StampCraft Demo
 
-## Getting Started
+Interactive custom stamp studio and millimetre-accurate online designer built with Next.js, TypeScript, Tailwind CSS, Three.js, and HarfBuzz vector font shaping.
 
-First, run the development server:
+**Live Site:** [https://stampcraft-demo.vercel.app](https://stampcraft-demo.vercel.app)
+
+## Highlights
+
+- **8 Custom Stamp Editions:** Pre-inked (`Emerald Flash`, `Crimson Seal`), Heritage Rubber (`Walnut Heritage`), Self-inking (`Cobalt Press`, `Slate Pocket`), Date & Numbering (`Amber Dater`, `Violet Counter`), and Inkless Blind Embosser (`Ivory Embosser`).
+- **Interactive 3D Studio & Scroll Showcase:** Real-time 360° 3D stamp models, scroll-scrubbed Walnut Press film (`#the-press`), stacked desk impressions (`#real-desks`), continuous millimetre ruler drafting (`#how-it-works`), and Die-to-Print reveal.
+- **Millimetre Stamp Designer (`/designer`):** Exact mm ruler sizing, screen bank-card calibration, curved round-seal text, multi-script fonts including Hindi (`Noto Sans Devanagari`), live Print Check safety validation, Test Press sheet, and vector SVG / PNG / 1:1 mm PDF export.
+- **Guided Buying & Quote Flow:** Practical stamp guides (`/guides`), side-by-side build comparison (`/products`), and auto-saved quote order slips (`/quote`) running in demo mode (`SITE_MODE=demo`).
+
+## Main Routes
+
+| Route | Description |
+| --- | --- |
+| `/` | Interactive hero desk, 8-stamp collection, 3D press film, desk stack, and FAQs |
+| `/products` | Filterable 8-stamp catalog, comparison table, and interactive studio stage |
+| `/products/[slug]` | Dedicated spec sheet, 360° 3D view, sample mm sizes, care tips, and FAQs |
+| `/guides` | Practical stamp buying, sizing, GST wording, and logo prep guides |
+| `/designer` | Full Canva-style millimetre stamp editor with SVG, PNG, and PDF export |
+| `/quote` | Order slip summary and quote form carrying the active proof |
+
+## Local Development
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000](http://localhost:3000) in your browser.

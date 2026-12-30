@@ -1,26 +1,601 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: #f5f3ef;
+  --paper: #eceef1;
+  --sheet: #ffffff;
+  --ink: #14141a;
+  --ink-muted: #525466;
+  --line: #d6d8e0;
+  --line-strong: #a3a9b8;
+  --violet: #2b4594;
+  --violet-hover: #1f3577;
+  --red: #c9333a;
+  --red-text: #b91c1c;
+  --butter: #f2cf5b;
+  --butter-soft: #fef7d8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-violet: var(--violet);
+  --color-violet-hover: var(--violet-hover);
+  --color-red: var(--red);
+  --color-red-text: var(--red-text);
+  --color-butter: var(--butter);
+  --color-butter-soft: var(--butter-soft);
+  --font-poster: var(--font-poster), Impact, sans-serif;
+  --font-editorial: var(--font-serif-editorial), Georgia, serif;
+  --font-sans: var(--font-instrument), "Segoe UI", Arial, sans-serif;
+  --font-mono: var(--font-martian), "Courier New", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.font-poster {
+  font-family: var(--font-poster);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 0.88;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.studio-heading {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #f2cf5b;
+  outline-offset: 2px;
+}
+
+.desk-btn {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease, color 160ms ease, opacity 160ms ease;
+}
+.desk-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.desk-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Cinematic editorial staggered entrance on edition switch */
+@keyframes cinema-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-cinema-rise {
+  opacity: 0;
+  animation: cinema-rise 580ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Towering watermark slide-in */
+@keyframes watermark-glide {
+  0% {
+    opacity: 0;
+    transform: translateX(48px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-watermark-glide {
+  animation: watermark-glide 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Expanding ink shockwave ring behind 3D stamp on "Stamp it" */
+@keyframes shockwave-ring {
+  0% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.75);
+  }
+}
+
+.animate-shockwave {
+  animation: shockwave-ring 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Choreographed first-load entrance (1.2s total, transform & opacity only, expo-out) */
+@keyframes hero-bg-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-hero-bg-enter {
+  animation: hero-bg-reveal 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes line-mask-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 108%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-line-mask {
+  opacity: 0;
+  animation: line-mask-rise 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes hero-panel-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-hero-panel-enter {
+  opacity: 0;
+  animation: hero-panel-enter 560ms cubic-bezier(0.16, 1, 0.3, 1) 640ms
+    forwards;
+  will-change: transform, opacity;
+}
+
+/* Ink-drop circle reveal on Home hero stamp change (700ms ease-out, GPU-composited) */
+@keyframes ink-drop-organic-grow {
+  0% {
+    clip-path: var(--ink-poly-start);
+  }
+  100% {
+    clip-path: var(--ink-poly-end);
+  }
+}
+
+.animate-ink-drop-organic {
+  animation: ink-drop-organic-grow 700ms ease-out forwards;
+  will-change: clip-path;
+}
+
+/* 2–3 tiny subtle leading droplets ahead of the desktop ink rim (GPU transform + opacity only) */
+@keyframes ink-droplet-travel {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--drop-sx, 0px), var(--drop-sy, 0px), 0)
+      rotate(var(--drop-rot, 0deg)) scale(0.45);
+  }
+  12% {
+    opacity: 0.92;
+  }
+  72% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drop-ex, 0px), var(--drop-ey, 0px), 0)
+      rotate(var(--drop-rot, 0deg)) scale(1.1);
+  }
+}
+
+.animate-ink-droplet {
+  animation: ink-droplet-travel 700ms ease-out forwards;
+  will-change: transform, opacity;
+}
+
+/* Mobile smooth circle ink reveal (no droplets, GPU clip-path) */
+@keyframes ink-drop-circle-grow {
+  0% {
+    clip-path: circle(14px at var(--ink-x, 50%) var(--ink-y, 90%));
+  }
+  100% {
+    clip-path: circle(var(--ink-r, 1200px) at var(--ink-x, 50%) var(--ink-y, 90%));
+  }
+}
+
+.animate-ink-drop-circle {
+  animation: ink-drop-circle-grow 700ms ease-out forwards;
+  will-change: clip-path;
+}
+
+/* Reduced-motion ink reveal: 150ms opacity fade only */
+@keyframes ink-drop-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-ink-drop-fade {
+  animation: ink-drop-fade-in 150ms ease-out forwards;
+  will-change: opacity;
+}
+
+/* Zero-blank-frame stamp & copy settle when content swaps at 45% of the ink drop */
+@keyframes hero-photo-swap {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(0, 8px, 0) scale(0.95) rotate(-3.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+.animate-hero-photo-swap {
+  animation: hero-photo-swap 340ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes hero-text-swap {
+  0% {
+    opacity: 0.78;
+    transform: translate3d(0, 7px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-text-swap {
+  animation: hero-text-swap 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Product swap stamp rotation (first load entrance, 700ms, transform & opacity only) */
+@keyframes hero-photo-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.9) rotate(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+.animate-hero-photo-enter {
+  opacity: 0;
+  animation: hero-photo-enter 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* "Stamp it" tactile 2px micro-shake on the "Make it yours" panel */
+@keyframes panel-impact-shake {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-2px, 1px, 0);
+  }
+  55% {
+    transform: translate3d(2px, -1px, 0);
+  }
+  80% {
+    transform: translate3d(-1px, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-panel-shake {
+  animation: panel-impact-shake 220ms cubic-bezier(0.16, 1, 0.3, 1) 140ms
+    forwards;
+  will-change: transform;
+}
+
+@keyframes studio-sheen-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-140%) skewX(-24deg);
+  }
+  30% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(160%) skewX(-24deg);
+  }
+}
+
+.animate-sheen-open {
+  animation: studio-sheen-sweep 1050ms cubic-bezier(0.16, 1, 0.3, 1) 240ms
+    forwards;
+}
+
+.group:hover .group-hover-sheen {
+  animation: studio-sheen-sweep 820ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes hero-float-breath {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.1deg);
+  }
+}
+
+.animate-hero-float {
+  animation: hero-float-breath 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes hero-slam-impact {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  22% {
+    transform: translate3d(0, -10px, 0) scale(0.95) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, 14px, 0) scale(1.06, 0.94) rotate(1deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+.animate-hero-slam {
+  animation: hero-slam-impact 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform;
+}
+
+/* Seamless radial edge feather so studio photography fuses into the live GLSL liquid ink */
+.studio-radial-mask {
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 50%,
+    rgba(0, 0, 0, 1) 48%,
+    rgba(0, 0, 0, 0.92) 59%,
+    rgba(0, 0, 0, 0) 75%
+  );
+  mask-image: radial-gradient(
+    circle at 50% 50%,
+    rgba(0, 0, 0, 1) 48%,
+    rgba(0, 0, 0, 0.92) 59%,
+    rgba(0, 0, 0, 0) 75%
+  );
+}
+
+/* Slow ambient studio spotlight breathing behind hero centerpiece */
+@keyframes spotlight-breathe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.12);
+    opacity: 0.48;
+  }
+}
+
+.animate-spotlight {
+  animation: spotlight-breathe 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Signature 2D Press Animation */
+@keyframes stamp-press-motion {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -110%) scale(1.05, 0.96);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -80%) scale(1.02, 0.98);
+  }
+  44% {
+    opacity: 1;
+    transform: translate(-50%, -48%) scale(1.06, 0.89);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(-50%, -46%) scale(1.04, 0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -104%) scale(1, 1);
+  }
+}
+
+.animate-stamp-press {
+  animation: stamp-press-motion 450ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes print-appear {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-print-appear {
+  animation: print-appear 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes request-stamp-once {
+  0% {
+    opacity: 0;
+    transform: scale(1.28) translateY(-10px) rotate(-6.5deg);
+  }
+  58% {
+    opacity: 0.96;
+    transform: scale(0.97) translateY(1px) rotate(-3.5deg);
+  }
+  100% {
+    opacity: 0.94;
+    transform: scale(1) translateY(0) rotate(-4deg);
+  }
+}
+
+.animate-request-stamp-once {
+  animation: request-stamp-once 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+/* Ruler slider */
+input[type="range"].ruler-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].ruler-slider::-webkit-slider-runnable-track {
+  height: 3px;
+  background: var(--line-strong);
+  border-radius: 2px;
+}
+
+input[type="range"].ruler-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 22px;
+  margin-top: -9.5px;
+  background: var(--ink);
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+}
+
+input[type="range"].ruler-slider::-moz-range-track {
+  height: 3px;
+  background: var(--line-strong);
+  border-radius: 2px;
+}
+
+input[type="range"].ruler-slider::-moz-range-thumb {
+  width: 18px;
+  height: 22px;
+  background: var(--ink);
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+}
+
+/* Lighter motion on mobile viewports */
+@media (max-width: 767px) {
+  .animate-hero-float {
+    animation-duration: 7.5s;
+  }
+  .animate-hero-panel-enter {
+    animation-delay: 420ms;
+    animation-duration: 440ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cinema-rise,
+  .animate-watermark-glide,
+  .animate-shockwave,
+  .animate-spotlight,
+  .animate-stamp-press,
+  .animate-print-appear,
+  .animate-request-stamp-once,
+  .animate-hero-photo-enter,
+  .animate-hero-float,
+  .animate-sheen-open,
+  .animate-hero-bg-enter,
+  .animate-line-mask,
+  .animate-hero-panel-enter,
+  .animate-ink-drop-organic,
+  .animate-ink-droplet,
+  .animate-ink-drop-circle,
+  .animate-hero-photo-swap,
+  .animate-hero-text-swap,
+  .animate-panel-shake,
+  .animate-hero-slam {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .animate-ink-drop-fade {
+    animation: ink-drop-fade-in 150ms ease-out forwards !important;
+  }
+
+  .desk-btn {
+    transition: none !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
 }
