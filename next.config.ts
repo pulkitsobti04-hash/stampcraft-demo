@@ -4,7 +4,7 @@ const CSP_DIRECTIVES = [
   "default-src 'self'",
   "base-uri 'self'",
   "form-action 'self'",
-  "frame-ancestors 'none'",
+  "frame-ancestors 'self' https://pulkit-sobti.vercel.app",
   "object-src 'none'",
   "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
@@ -15,9 +15,8 @@ const CSP_DIRECTIVES = [
 ].join("; ");
 
 const SECURITY_HEADERS = [
-  // Enforced CSP (verified with 0 violations in Report-Only across Home, 3D, Designer, Exports, Quote)
+  // Enforced CSP (frame-ancestors permits self + pulkit-sobti.vercel.app portfolio preview)
   { key: "Content-Security-Policy", value: CSP_DIRECTIVES },
-  { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
