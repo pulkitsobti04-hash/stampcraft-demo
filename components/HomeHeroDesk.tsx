@@ -64,9 +64,9 @@ interface InkRevealState {
   droplets: InkDropletSpec[];
 }
 
-const INK_REVEAL_MS = 700;
-const INK_REDUCED_MS = 150;
-const INK_SWAP_RATIO = 0.45;
+const INK_REVEAL_MS = 420;
+const INK_REDUCED_MS = 120;
+const INK_SWAP_RATIO = 0.2;
 
 /**
  * Generates matching 36-vertex organic slightly-uneven polygons (start -> end)
@@ -163,9 +163,7 @@ export function HomeHeroDesk() {
   const [stampRollover, setStampRollover] = useState(false);
   const [hasDragged3D, setHasDragged3D] = useState(false);
   const [inkReveal, setInkReveal] = useState<InkRevealState | null>(null);
-  const [holdingPrevImageIdx, setHoldingPrevImageIdx] = useState<number | null>(
-    null
-  );
+  const [warmAllImages, setWarmAllImages] = useState(false);
   const [textLightOverride, setTextLightOverride] = useState<boolean | null>(
     null
   );
@@ -214,7 +212,11 @@ export function HomeHeroDesk() {
   };
 
   useEffect(() => {
+    // Eagerly mount & decode the remaining 7 optimized Next/Image stamp layers right after first paint
+    // so switching editions is 0ms instant with zero previous-stamp lag (and zero LCP penalty).
+    const id = window.setTimeout(() => setWarmAllImages(true), 120);
     return () => {
+      window.clearTimeout(id);
       clearRevealTimers();
     };
   }, []);
@@ -236,12 +238,7 @@ export function HomeHeroDesk() {
     setTextLightOverride(null);
 
     const nextUniverse = STAMP_UNIVERSES[wrapped];
-    // Preload next stamp image immediately so 45% swap has zero blank frame
-    if (typeof window !== "undefined") {
-      const preload = new window.Image();
-      preload.src = nextUniverse.image;
-      preload.decode?.().catch(() => {});
-    }
+    setWarmAllImages(true);
 
     const secEl = sectionRef.current;
     const secRect = secEl?.getBoundingClientRect();
@@ -332,13 +329,9 @@ export function HomeHeroDesk() {
       }, textHitMs);
     }
 
-    // Swap stamp image & text when ink circle passes the hero centre (~45%)
+    // Swap stamp image & text early in the ink wave (~85ms) — all 8 optimized layers are already decoded
     swapTimerRef.current = window.setTimeout(() => {
       if (revealSeqRef.current !== seq) return;
-      const prevContent = contentIndexRef.current;
-      if (prevContent !== wrapped) {
-        setHoldingPrevImageIdx(prevContent);
-      }
       contentIndexRef.current = wrapped;
       setContentIndex(wrapped);
       setTextLightOverride(null);
@@ -508,9 +501,9 @@ export function HomeHeroDesk() {
   const dropletPxX = Number((pointer.x * 10).toFixed(2));
   const dropletPxY = Number((pointer.y * 9).toFixed(2));
 
-  // First-load choreography timings (1.2s total); snappy timings on subsequent switches
-  const stampDelayMs = hasSwitched ? 0 : 180;
-  const headlineBaseDelayMs = hasSwitched ? 40 : 380;
+  // Snappy first-load choreography timings (<=540ms total); instant on subsequent switches
+  const stampDelayMs = hasSwitched ? 0 : 40;
+  const headlineBaseDelayMs = hasSwitched ? 0 : 80;
 
   return (
     <section
@@ -842,8 +835,7 @@ export function HomeHeroDesk() {
                 type="button"
                 onClick={handleStampPress}
                 aria-label={`Press ${universe.title} stamp`}
-                key={universe.id}
-                className={`${hasSwitched ? "animate-hero-photo-swap" : "animate-hero-photo-enter"} relative z-10 flex h-[340px] w-full cursor-pointer items-center justify-center overflow-visible bg-transparent focus-visible:outline-white sm:h-[440px] lg:h-[510px]`}
+                className={`${hasSwitched ? "" : "animate-hero-photo-enter"} relative z-10 flex h-[340px] w-full cursor-pointer items-center justify-center overflow-visible bg-transparent focus-visible:outline-white sm:h-[440px] lg:h-[510px]`}
                 style={
                   hasSwitched
                     ? undefined
@@ -864,35 +856,30 @@ export function HomeHeroDesk() {
                       slamKey ? "animate-hero-slam" : "animate-hero-float"
                     }`}
                   >
-                    {holdingPrevImageIdx !== null &&
-                      holdingPrevImageIdx !== contentIndex && (
+                    {STAMP_UNIVERSES.map((u, idx) => {
+                      const isActive = idx === contentIndex;
+                      if (!isActive && !warmAllImages) return null;
+                      return (
                         <Image
-                          src={STAMP_UNIVERSES[holdingPrevImageIdx].image}
-                          alt=""
-                          aria-hidden="true"
+                          key={u.id}
+                          src={u.image}
+                          alt={isActive ? u.imageAlt : ""}
+                          aria-hidden={!isActive}
                           width={500}
                           height={500}
+                          priority={idx === 0}
+                          loading="eager"
+                          decoding="async"
                           sizes="(max-width: 640px) 340px, (max-width: 1024px) 430px, 500px"
-                          className="pointer-events-none absolute h-[340px] w-[340px] object-contain sm:h-[430px] sm:w-[430px] lg:h-[500px] lg:w-[500px]"
+                          className={`h-[340px] w-[340px] object-contain transition-[opacity,transform] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] sm:h-[430px] sm:w-[430px] lg:h-[500px] lg:w-[500px] ${
+                            isActive
+                              ? "relative z-10 scale-100 rotate-0 opacity-100"
+                              : "pointer-events-none absolute scale-95 -rotate-3 opacity-0"
+                          }`}
                           draggable={false}
                         />
-                      )}
-                    <Image
-                      src={universe.image}
-                      alt={universe.imageAlt}
-                      width={500}
-                      height={500}
-                      priority={contentIndex === 0 && !hasSwitched}
-                      sizes="(max-width: 640px) 340px, (max-width: 1024px) 430px, 500px"
-                      onLoad={() => setHoldingPrevImageIdx(null)}
-                      className={`relative h-[340px] w-[340px] object-contain sm:h-[430px] sm:w-[430px] lg:h-[500px] lg:w-[500px] ${
-                        holdingPrevImageIdx !== null &&
-                        holdingPrevImageIdx !== contentIndex
-                          ? "opacity-0"
-                          : "opacity-100"
-                      }`}
-                      draggable={false}
-                    />
+                      );
+                    })}
                   </div>
                 </div>
               </button>
@@ -1183,7 +1170,7 @@ export function HomeHeroDesk() {
                       width={44}
                       height={44}
                       sizes="44px"
-                      loading="lazy"
+                      loading="eager"
                       className="h-full w-full scale-115 object-cover"
                     />
                   </button>

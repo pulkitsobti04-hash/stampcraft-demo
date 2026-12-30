@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { LiquidInkCanvas } from "@/components/LiquidInkCanvas";
 import { Stage3DSkeleton } from "@/components/LoadingSkeletons";
 import { StampPreview } from "@/components/StampPreview";
@@ -29,6 +29,12 @@ export function ProductsStudioShowcase() {
   const [pointer, setPointer] = useState({ u: 0.5, v: 0.5, x: 0, y: 0 });
   const [pressSignal, setPressSignal] = useState(0);
   const [slamKey, setSlamKey] = useState<number | null>(null);
+  const [warmAllImages, setWarmAllImages] = useState(false);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => setWarmAllImages(true), 200);
+    return () => window.clearTimeout(id);
+  }, []);
 
   const universe = STAMP_UNIVERSES[selectedIdx];
   const activeInk = inkOverride ?? universe.defaultInk;
@@ -190,33 +196,48 @@ export function ProductsStudioShowcase() {
             </div>
           ) : (
             <button
-              key={universe.id}
               type="button"
               onClick={triggerPress}
               aria-label={`Press ${universe.title}`}
-              className="animate-hero-photo-swap relative z-10 flex cursor-pointer items-center justify-center focus-visible:outline-white"
+              className="relative z-10 flex cursor-pointer items-center justify-center focus-visible:outline-white"
               style={{
                 transform: `perspective(1000px) rotateY(${pointer.x * 13}deg) rotateX(${-pointer.y * 9}deg)`,
                 transition: "transform 180ms ease-out",
               }}
             >
               <div
-                className={slamKey ? "animate-hero-slam" : "animate-hero-float"}
+                className={`relative flex items-center justify-center ${
+                  slamKey ? "animate-hero-slam" : "animate-hero-float"
+                }`}
               >
-                <Image
-                  src={universe.image}
-                  alt={universe.imageAlt}
-                  width={340}
-                  height={340}
-                  sizes="(max-width: 640px) 270px, 340px"
-                  loading="lazy"
-                  className={`h-[270px] w-[270px] object-contain sm:h-[340px] sm:w-[340px] ${
-                    isEspressoGold
-                      ? "drop-shadow-[0_22px_32px_rgba(12,8,4,0.65)]"
-                      : "drop-shadow-[0_20px_28px_rgba(0,0,0,0.28)]"
-                  }`}
-                  draggable={false}
-                />
+                {STAMP_UNIVERSES.map((u, idx) => {
+                  const isActive = idx === selectedIdx;
+                  if (!isActive && !warmAllImages) return null;
+                  const isItemEspresso = u.id === "ivory-embosser";
+                  return (
+                    <Image
+                      key={u.id}
+                      src={u.image}
+                      alt={isActive ? u.imageAlt : ""}
+                      aria-hidden={!isActive}
+                      width={340}
+                      height={340}
+                      sizes="(max-width: 640px) 270px, 340px"
+                      loading="eager"
+                      decoding="async"
+                      className={`h-[270px] w-[270px] object-contain transition-[opacity,transform] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] sm:h-[340px] sm:w-[340px] ${
+                        isItemEspresso
+                          ? "drop-shadow-[0_22px_32px_rgba(12,8,4,0.65)]"
+                          : "drop-shadow-[0_20px_28px_rgba(0,0,0,0.28)]"
+                      } ${
+                        isActive
+                          ? "relative z-10 scale-100 rotate-0 opacity-100"
+                          : "pointer-events-none absolute scale-95 -rotate-3 opacity-0"
+                      }`}
+                      draggable={false}
+                    />
+                  );
+                })}
               </div>
             </button>
           )}

@@ -162,7 +162,7 @@ summary:focus-visible,
 }
 
 .animate-hero-bg-enter {
-  animation: hero-bg-reveal 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: hero-bg-reveal 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   will-change: transform, opacity;
 }
 
@@ -179,14 +179,14 @@ summary:focus-visible,
 
 .animate-line-mask {
   opacity: 0;
-  animation: line-mask-rise 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: line-mask-rise 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   will-change: transform, opacity;
 }
 
 @keyframes hero-panel-enter {
   0% {
     opacity: 0;
-    transform: translate3d(0, 22px, 0) scale(0.985);
+    transform: translate3d(0, 16px, 0) scale(0.99);
   }
   100% {
     opacity: 1;
@@ -196,12 +196,12 @@ summary:focus-visible,
 
 .animate-hero-panel-enter {
   opacity: 0;
-  animation: hero-panel-enter 560ms cubic-bezier(0.16, 1, 0.3, 1) 640ms
+  animation: hero-panel-enter 380ms cubic-bezier(0.16, 1, 0.3, 1) 160ms
     forwards;
   will-change: transform, opacity;
 }
 
-/* Ink-drop circle reveal on Home hero stamp change (700ms ease-out, GPU-composited) */
+/* Ink-drop circle reveal on Home hero stamp change (420ms ease-out, GPU-composited) */
 @keyframes ink-drop-organic-grow {
   0% {
     clip-path: var(--ink-poly-start);
@@ -212,7 +212,7 @@ summary:focus-visible,
 }
 
 .animate-ink-drop-organic {
-  animation: ink-drop-organic-grow 700ms ease-out forwards;
+  animation: ink-drop-organic-grow 420ms ease-out forwards;
   will-change: clip-path;
 }
 
@@ -237,7 +237,7 @@ summary:focus-visible,
 }
 
 .animate-ink-droplet {
-  animation: ink-droplet-travel 700ms ease-out forwards;
+  animation: ink-droplet-travel 420ms ease-out forwards;
   will-change: transform, opacity;
 }
 
@@ -252,11 +252,11 @@ summary:focus-visible,
 }
 
 .animate-ink-drop-circle {
-  animation: ink-drop-circle-grow 700ms ease-out forwards;
+  animation: ink-drop-circle-grow 420ms ease-out forwards;
   will-change: clip-path;
 }
 
-/* Reduced-motion ink reveal: 150ms opacity fade only */
+/* Reduced-motion ink reveal: 120ms opacity fade only */
 @keyframes ink-drop-fade-in {
   0% {
     opacity: 0;
@@ -267,15 +267,15 @@ summary:focus-visible,
 }
 
 .animate-ink-drop-fade {
-  animation: ink-drop-fade-in 150ms ease-out forwards;
+  animation: ink-drop-fade-in 120ms ease-out forwards;
   will-change: opacity;
 }
 
-/* Zero-blank-frame stamp & copy settle when content swaps at 45% of the ink drop */
+/* Zero-blank-frame stamp & copy settle when content swaps in sync with the ink drop */
 @keyframes hero-photo-swap {
   0% {
-    opacity: 0.72;
-    transform: translate3d(0, 8px, 0) scale(0.95) rotate(-3.5deg);
+    opacity: 0.84;
+    transform: translate3d(0, 6px, 0) scale(0.96) rotate(-2.5deg);
   }
   100% {
     opacity: 1;
@@ -284,14 +284,14 @@ summary:focus-visible,
 }
 
 .animate-hero-photo-swap {
-  animation: hero-photo-swap 340ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: hero-photo-swap 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   will-change: transform, opacity;
 }
 
 @keyframes hero-text-swap {
   0% {
-    opacity: 0.78;
-    transform: translate3d(0, 7px, 0);
+    opacity: 0.84;
+    transform: translate3d(0, 5px, 0);
   }
   100% {
     opacity: 1;
@@ -300,15 +300,15 @@ summary:focus-visible,
 }
 
 .animate-hero-text-swap {
-  animation: hero-text-swap 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: hero-text-swap 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   will-change: transform, opacity;
 }
 
-/* Product swap stamp rotation (first load entrance, 700ms, transform & opacity only) */
+/* Product swap stamp rotation (first load entrance, 420ms, transform & opacity only) */
 @keyframes hero-photo-enter {
   0% {
     opacity: 0;
-    transform: translate3d(0, 24px, 0) scale(0.9) rotate(-8deg);
+    transform: translate3d(0, 18px, 0) scale(0.93) rotate(-5deg);
   }
   100% {
     opacity: 1;
@@ -318,7 +318,7 @@ summary:focus-visible,
 
 .animate-hero-photo-enter {
   opacity: 0;
-  animation: hero-photo-enter 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: hero-photo-enter 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   will-change: transform, opacity;
 }
 
